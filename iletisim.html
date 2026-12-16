@@ -70,6 +70,11 @@
             background: #e66d00;
         }
 
+        .contact-box button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
         .contact-info {
             margin-top: 25px;
             line-height: 2.2;
@@ -91,6 +96,12 @@
             width: 100%;
             height: 300px;
             border: 0;
+        }
+
+        #form-status {
+            margin-top: 15px;
+            font-weight: bold;
+            line-height: 1.5;
         }
 
         @media (max-width: 750px) {
@@ -121,7 +132,7 @@
             <section class="contact-box">
                 <h2><i class="fa-solid fa-paper-plane"></i> Bana Mesaj Gönder</h2>
 
-                <form action="https://api.web3forms.com/submit" method="POST">
+                <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
 
                     <input type="hidden" name="access_key" value="a2440f1d-1169-47bd-9bed-fe58028dc420">
 
@@ -129,17 +140,22 @@
                     <input type="hidden" name="from_name" value="Efe Buğra Celbiş">
 
                     <label for="name">Ad Soyad</label>
-                    <input type="text" id="name" name="name" placeholder="Adınızı ve soyadınızı yazın" required>
+                    <input type="text" id="name" name="name"
+                        placeholder="Adınızı ve soyadınızı yazın" required>
 
                     <label for="email">E-posta</label>
-                    <input type="email" id="email" name="email" placeholder="E-posta adresinizi yazın" required>
+                    <input type="email" id="email" name="email"
+                        placeholder="E-posta adresinizi yazın" required>
 
                     <label for="message">Mesajınız</label>
-                    <textarea id="message" name="message" placeholder="Mesajınızı buraya yazın..." required></textarea>
+                    <textarea id="message" name="message"
+                        placeholder="Mesajınızı buraya yazın..." required></textarea>
 
-                    <button type="submit">
+                    <button type="submit" id="submit-button">
                         <i class="fa-solid fa-paper-plane"></i> Mesaj Gönder
                     </button>
+
+                    <p id="form-status" role="status" aria-live="polite"></p>
 
                 </form>
             </section>
@@ -173,6 +189,53 @@
     <footer style="text-align:center; padding:25px; color:white;">
         <p>© 2026 Efe Buğra Celbiş | Tüm Hakları Saklıdır.</p>
     </footer>
+
+    <script>
+        const form = document.getElementById("contact-form");
+        const statusMessage = document.getElementById("form-status");
+        const submitButton = document.getElementById("submit-button");
+
+        form.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            submitButton.disabled = true;
+            submitButton.textContent = "Gönderiliyor...";
+            statusMessage.textContent = "";
+
+            try {
+                const formData = new FormData(form);
+
+                const response = await fetch(form.action, {
+                    method: "POST",
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    form.reset();
+
+                    statusMessage.style.color = "#ff7900";
+                    statusMessage.textContent =
+                        "Mesajınız başarıyla gönderildi. Teşekkür ederim!";
+
+                } else {
+                    statusMessage.style.color = "#ff5555";
+                    statusMessage.textContent =
+                        result.message || "Mesaj gönderilemedi. Lütfen tekrar deneyin.";
+                }
+
+            } catch (error) {
+                statusMessage.style.color = "#ff5555";
+                statusMessage.textContent =
+                    "Bağlantı hatası oluştu. Lütfen tekrar deneyin.";
+            }
+
+            submitButton.disabled = false;
+            submitButton.innerHTML =
+                '<i class="fa-solid fa-paper-plane"></i> Mesaj Gönder';
+        });
+    </script>
 
 </body>
 </html>

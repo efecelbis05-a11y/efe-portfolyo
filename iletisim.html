@@ -1,79 +1,177 @@
 
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>İletişim | Efe Buğra Celbiş</title>
-    <link rel="stylesheet" href="style.css">
 
-    <!-- Font Awesome ikon kütüphanesi -->
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        .contact-container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+        }
+
+        .contact-box {
+            background: #1b1b1b;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #333;
+        }
+
+        .contact-box h2 {
+            color: #ff7900;
+            margin-bottom: 20px;
+        }
+
+        .contact-box label {
+            display: block;
+            margin: 15px 0 7px;
+            color: white;
+        }
+
+        .contact-box input,
+        .contact-box textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #444;
+            border-radius: 7px;
+            background: #292929;
+            color: white;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        .contact-box textarea {
+            height: 140px;
+            resize: vertical;
+        }
+
+        .contact-box button {
+            margin-top: 20px;
+            padding: 13px 25px;
+            background: #ff7900;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .contact-box button:hover {
+            background: #e66d00;
+        }
+
+        .contact-info {
+            margin-top: 25px;
+            line-height: 2.2;
+            color: white;
+        }
+
+        .contact-info i {
+            color: #ff7900;
+            margin-right: 10px;
+        }
+
+        .map-container {
+            margin-top: 30px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 300px;
+            border: 0;
+        }
+
+        @media (max-width: 750px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+                margin: 20px auto;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
     <header>
-        <h1>Benimle İletişime Geç</h1>
-        <p>Görüş, öneri ve sorularınız için bana ulaşabilirsiniz.</p>
+        <h1>Efe Buğra Celbiş</h1>
+
+        <nav>
+            <a href="index.html"><i class="fa-solid fa-house"></i> Ana Sayfa</a>
+            <a href="hakkimda.html"><i class="fa-solid fa-user"></i> Hakkımda</a>
+            <a href="projeler.html"><i class="fa-solid fa-folder"></i> Projelerim</a>
+            <a href="iletisim.html"><i class="fa-solid fa-envelope"></i> İletişim</a>
+        </nav>
     </header>
 
-    <nav>
-        <a href="index.html"><i class="fa-solid fa-house"></i> Ana Sayfa</a>
-        <a href="hakkimda.html"><i class="fa-solid fa-user"></i> Hakkımda</a>
-        <a href="projeler.html"><i class="fa-solid fa-folder"></i> Projelerim</a>
-        <a href="iletisim.html"><i class="fa-solid fa-envelope"></i> İletişim</a>
-    </nav>
-
     <main>
-        <section>
-            <h2><i class="fa-solid fa-paper-plane"></i> İletişim Formu</h2>
+        <div class="contact-container">
 
-            <form action="https://formsubmit.co/20251011573@std.nisantasi.edu.tr" method="POST">
+            <section class="contact-box">
+                <h2><i class="fa-solid fa-paper-plane"></i> Bana Mesaj Gönder</h2>
 
-                <input type="hidden" name="_subject" value="Portfolyo Sitemden Yeni Mesaj">
-                <input type="hidden" name="_template" value="table">
+                <form action="https://api.web3forms.com/submit" method="POST">
 
-                <label for="ad">Ad Soyad:</label>
-                <input type="text" id="ad" name="ad"
-                    placeholder="Adınızı giriniz" required>
+                    <input type="hidden" name="access_key" value="a2440f1d-1169-47bd-9bed-fe58028dc420">
 
-                <label for="email">E-posta:</label>
-                <input type="email" id="email" name="email"
-                    placeholder="E-posta adresinizi giriniz" required>
+                    <input type="hidden" name="subject" value="Portfolyo Sitemden Yeni Mesaj">
+                    <input type="hidden" name="from_name" value="Efe Buğra Celbiş">
 
-                <label for="mesaj">Mesajınız:</label>
-                <textarea id="mesaj" name="mesaj" rows="5"
-                    placeholder="Mesajınızı yazınız" required></textarea>
+                    <label for="name">Ad Soyad</label>
+                    <input type="text" id="name" name="name" placeholder="Adınızı ve soyadınızı yazın" required>
 
-                <button type="submit">Mesaj Gönder</button>
-            </form>
-        </section>
+                    <label for="email">E-posta</label>
+                    <input type="email" id="email" name="email" placeholder="E-posta adresinizi yazın" required>
 
-        <section>
-            <h2><i class="fa-solid fa-address-card"></i> İletişim Bilgileri</h2>
-            <p><i class="fa-solid fa-envelope"></i> E-posta: 20251011573@std.nisantasi.edu.tr</p>
-        </section>
+                    <label for="message">Mesajınız</label>
+                    <textarea id="message" name="message" placeholder="Mesajınızı buraya yazın..." required></textarea>
 
-        <section>
-            <h2><i class="fa-solid fa-location-dot"></i> Konum</h2>
-            <p>İstanbul Nişantaşı Üniversitesi Kağıthane Kampüsü</p>
+                    <button type="submit">
+                        <i class="fa-solid fa-paper-plane"></i> Mesaj Gönder
+                    </button>
 
-            <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3007.514288634289!2d28.967497076699185!3d41.079608571340486!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab7f6e2aff631%3A0x4dec44d9f5338895!2zTmnFn2FudGHFn8SxIMOcbml2ZXJzaXRlc2kgS2HEn8SxdGhhbmUgS2FtcMO8c8O8!5e0!3m2!1str!2str!4v1797441066535!5m2!1str!2str"
-                width="600"
-                height="450"
-                style="border:0; max-width:100%;"
-                allowfullscreen
-                loading="lazy"
-                referrerpolicy="strict-origin-when-cross-origin">
-            </iframe>
-        </section>
+                </form>
+            </section>
+
+            <section class="contact-box">
+                <h2><i class="fa-solid fa-address-card"></i> İletişim Bilgileri</h2>
+
+                <div class="contact-info">
+                    <p><i class="fa-solid fa-user"></i> Efe Buğra Celbiş</p>
+                    <p><i class="fa-solid fa-graduation-cap"></i> Bilgisayar Programcılığı</p>
+                    <p><i class="fa-solid fa-envelope"></i> 20251011573@std.nisantasi.edu.tr</p>
+                    <p><i class="fa-solid fa-location-dot"></i> İstanbul, Türkiye</p>
+                </div>
+
+                <h2 style="margin-top: 30px;">
+                    <i class="fa-solid fa-map-location-dot"></i> Konum
+                </h2>
+
+                <div class="map-container">
+                    <iframe
+                        src="https://www.google.com/maps?q=İstanbul%20Nişantaşı%20Üniversitesi%20Kağıthane%20Kampüsü&output=embed"
+                        loading="lazy"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </section>
+
+        </div>
     </main>
 
-    <footer>
-        <p>© 2026 Efe Buğra Celbiş</p>
+    <footer style="text-align:center; padding:25px; color:white;">
+        <p>© 2026 Efe Buğra Celbiş | Tüm Hakları Saklıdır.</p>
     </footer>
 
 </body>

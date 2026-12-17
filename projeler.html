@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -8,7 +8,72 @@
 
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        .projects-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .project-card {
+            background: #1b1b1b;
+            border: 1px solid #333;
+            border-left: 4px solid #ff7900;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff7900;
+        }
+
+        .project-card h3 {
+            color: #ff7900;
+            margin-bottom: 15px;
+        }
+
+        .project-card p {
+            color: white;
+            line-height: 1.8;
+        }
+
+        .project-card i {
+            margin-right: 8px;
+        }
+
+        .project-tag {
+            display: inline-block;
+            background: #292929;
+            color: #ff7900;
+            padding: 6px 12px;
+            border-radius: 20px;
+            margin-top: 15px;
+            margin-right: 7px;
+            font-size: 13px;
+        }
+
+        .projects-intro {
+            color: white;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 600px) {
+            .projects-container {
+                padding: 15px;
+            }
+
+            .project-card {
+                padding: 18px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
     <header>
@@ -24,29 +89,59 @@
     </nav>
 
     <main>
-        <section>
+        <div class="projects-container">
+
             <h2>Çalışmalarım</h2>
 
-            <h3><i class="fa-solid fa-globe"></i> 1. Kişisel Portfolyo Web Sitesi</h3>
-            <p>
-                HTML ve CSS kullanarak kendimi tanıttığım kişisel web sitesi çalışmam.
+            <p class="projects-intro">
+                Bilgisayar Programcılığı eğitimim kapsamında web tasarımı
+                ve yazılım alanında kendimi geliştirmek için çeşitli çalışmalar
+                yapıyorum. Bu bölümde öğrendiklerimi uyguladığım projelerimi
+                ve çalışmalarımı tanıtıyorum.
             </p>
 
-            <h3><i class="fa-solid fa-code"></i> 2. HTML Sayfa Tasarımı</h3>
-            <p>
-                HTML5 etiketlerini kullanarak hazırladığım web sayfası çalışması.
-            </p>
+            <section class="project-card">
+                <h3><i class="fa-solid fa-globe"></i> 1. Kişisel Portfolyo Web Sitesi</h3>
 
-            <h3><i class="fa-solid fa-palette"></i> 3. CSS Tasarım Çalışması</h3>
-            <p>
-                Renk, yazı tipi ve sayfa düzeni kullanarak geliştirdiğim tasarım çalışması.
-            </p>
-        </section>
-    </main>
+                <p>
+                    HTML5 ve CSS3 teknolojilerini kullanarak geliştirdiğim
+                    kişisel portfolyo web sitesidir. Bu projede kendimi,
+                    eğitim bilgilerimi, çalışmalarımı ve iletişim bilgilerimi
+                    ziyaretçilere tanıtmayı amaçladım.
+                </p>
 
-    <footer>
-        <p>© 2026 Efe Buğra Celbiş</p>
-    </footer>
+                <p>
+                    Web sitesinde çoklu sayfa yapısı, gezinme menüsü,
+                    iletişim formu, Google Haritalar ve ikonlar kullandım.
+                    Ayrıca mobil cihazlara uyumlu bir tasarım oluşturmaya
+                    dikkat ettim.
+                </p>
 
-</body>
-</html>
+                <span class="project-tag">HTML5</span>
+                <span class="project-tag">CSS3</span>
+                <span class="project-tag">Web Tasarımı</span>
+            </section>
+
+            <section class="project-card">
+                <h3><i class="fa-solid fa-code"></i> 2. HTML Sayfa Tasarımı</h3>
+
+                <p>
+                    HTML5 etiketlerini kullanarak hazırladığım web sayfası
+                    çalışmasıdır. Bu çalışmada başlık, paragraf, liste,
+                    bağlantı ve görsel gibi temel HTML öğelerini kullanarak
+                    düzenli bir sayfa yapısı oluşturdum.
+                </p>
+
+                <p>
+                    Sayfa içerisinde semantik HTML etiketlerinin kullanımını
+                    ve içeriklerin doğru şekilde yapılandırılmasını uyguladım.
+                </p>
+
+                <span class="project-tag">HTML5</span>
+                <span class="project-tag">Semantik Etiketler</span>
+            </section>
+
+            <section class="project-card">
+                <h3><i class="fa-solid fa-palette"></i> 3. CSS Tasarım Çalışması</h3>
+
+                <p>
